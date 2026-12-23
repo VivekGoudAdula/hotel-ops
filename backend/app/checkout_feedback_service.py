@@ -9,7 +9,6 @@ from datetime import UTC, datetime, timedelta, timezone, tzinfo
 from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from bson import ObjectId
 from fastapi import HTTPException, status
 from pymongo.asynchronous.database import AsyncDatabase
 

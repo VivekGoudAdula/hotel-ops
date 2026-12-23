@@ -75,7 +75,7 @@ async def save_public_page(
 
 @router.post("/public-page/photos", status_code=status.HTTP_201_CREATED)
 async def add_public_photo(
-    current_user: ManagerUser, file: UploadFile = File(...)
+    current_user: ManagerUser, file: Annotated[UploadFile, File()]
 ) -> dict[str, Any]:
     """Upload a gallery photo resized to 3 WebP variants (<=200KB each)."""
     ensure_not_support_view(current_user)

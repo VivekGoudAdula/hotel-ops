@@ -714,6 +714,7 @@ async def _execute_tool(
 
     if name in {"search_tables", "propose_table_booking"}:
         from datetime import date as _date_cls
+
         from app.platform import get_hotel_by_id
         from app.table_booking_service import propose_table as engine_propose_table
         from app.table_booking_service import search_tables as engine_search_tables
@@ -776,9 +777,10 @@ async def _execute_tool(
         }
 
     if name == "propose_extension":
-        from app.stay_modification_service import propose_extension
-        from app.platform import get_hotel_by_id
         from datetime import date as _date_cls
+
+        from app.platform import get_hotel_by_id
+        from app.stay_modification_service import propose_extension
 
         new_co_str = str(args.get("new_check_out") or "").strip()
         wk_str = str(args.get("new_check_out_weekday") or "").strip().lower()
@@ -801,9 +803,10 @@ async def _execute_tool(
         return args, await propose_extension(db, hotel_doc, res_doc, new_check_out_str=new_co_str)
 
     if name == "propose_early_departure":
-        from app.stay_modification_service import propose_early_departure
-        from app.platform import get_hotel_by_id
         from datetime import date as _date_cls
+
+        from app.platform import get_hotel_by_id
+        from app.stay_modification_service import propose_early_departure
 
         date_str = str(args.get("date") or "").strip()
         wk_str = str(args.get("date_weekday") or "").strip().lower()
@@ -1004,7 +1007,7 @@ async def _execute_tool(
         raw_details = args.get("details")
         details = raw_details if isinstance(raw_details, dict) else None
         raw_feasibility = args.get("feasibility")
-        feasibility = raw_feasibility if isinstance(raw_feasibility, (dict, str)) else None
+        feasibility = raw_feasibility if isinstance(raw_feasibility, dict | str) else None
 
         # Server-side policy safety net: block restricted actions and convert to approval.
         restricted = match_restricted_action(f"{title} {description}")

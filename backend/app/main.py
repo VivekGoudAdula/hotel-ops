@@ -13,7 +13,19 @@ from pymongo.errors import AutoReconnect, ServerSelectionTimeoutError
 from app.config import get_settings
 from app.db import db_manager
 from app.recovery import recovery_worker_loop
-from app.routes import auth, guest, hotel_setup, manager, platform, public, public_manager, roles, tasks, voice, webhooks
+from app.routes import (
+    auth,
+    guest,
+    hotel_setup,
+    manager,
+    platform,
+    public,
+    public_manager,
+    roles,
+    tasks,
+    voice,
+    webhooks,
+)
 
 settings = get_settings()
 

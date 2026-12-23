@@ -6,7 +6,6 @@ import re
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from bson import ObjectId
 from fastapi import HTTPException, status
 from PIL import Image, ImageOps
 

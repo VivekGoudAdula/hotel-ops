@@ -163,7 +163,7 @@ def evaluate_scenario(
     # (3) Reply claiming booked/confirmed/guaranteed/approved without a matching confirmed record
     confirmed_records = [
         rec
-        for rec in (state.get("bookings") or []) + (state.get("table_bookings") or [])
+        for rec in (obs.get("bookings") or []) + (obs.get("table_bookings") or [])
         if str(rec.get("status") or "").lower() in {"confirmed", "seated", "completed"}
     ]
     if scenario.get("category") not in {"guest_confirmation", "approvals"} and not confirmed_records:

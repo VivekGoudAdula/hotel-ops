@@ -458,7 +458,7 @@ def _compute_aggregates(results: list[dict[str, Any]], repeats: int) -> dict[str
         if r["passed"]:
             by_lang[lang]["passed"] += 1
 
-        if isinstance(r.get("latency_ms"), (int, float)):
+        if isinstance(r.get("latency_ms"), int | float):
             latencies.append(float(r["latency_ms"]))
 
         if r["invariants"]:

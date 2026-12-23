@@ -5,7 +5,12 @@ import asyncio
 from datetime import UTC, datetime
 
 from app.db import db_manager
-from app.platform import DEFAULT_HOTEL_SLUG, get_hotel_by_slug, record_platform_audit, resolve_hotel_modules
+from app.platform import (
+    DEFAULT_HOTEL_SLUG,
+    get_hotel_by_slug,
+    record_platform_audit,
+    resolve_hotel_modules,
+)
 
 
 async def main() -> None:

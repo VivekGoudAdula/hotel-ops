@@ -1,9 +1,9 @@
 """V2 Outbound Callback engine: guards, consent, Bolna POST /call, DNC list, and live UI state."""
 
-from datetime import UTC, datetime, timedelta
 import hashlib
 import re
 import secrets
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from fastapi import HTTPException, status
@@ -164,7 +164,11 @@ async def create_and_place_callback(
             detail="Phone callbacks are currently unavailable. Please use chat instead.",
         )
 
-    from app.voice_service import _is_within_business_hours, get_monthly_voice_minutes, get_voice_settings
+    from app.voice_service import (
+        _is_within_business_hours,
+        get_monthly_voice_minutes,
+        get_voice_settings,
+    )
 
     vs = await get_voice_settings(db)
     clean_phone = validate_callback_phone(phone, hotel_doc, vs)

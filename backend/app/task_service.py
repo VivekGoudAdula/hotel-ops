@@ -116,7 +116,7 @@ async def get_sla_scale(db: Any) -> float:
     doc = await db["settings"].find_one({"key": "app_settings"})
     if doc is None:
         doc = await db["settings"].find_one({"_id": "app_settings"})
-    if doc and isinstance(doc.get("sla_scale"), (int, float)):
+    if doc and isinstance(doc.get("sla_scale"), int | float):
         return float(doc["sla_scale"])
     return 1.0
 
@@ -131,7 +131,7 @@ async def get_department_ack_due_at(
         sla_map = depts[department].get("sla")
         if isinstance(sla_map, dict) and isinstance(sla_map.get(priority), dict):
             ack_min = sla_map[priority].get("acknowledge_minutes")
-            if isinstance(ack_min, (int, float)) and ack_min > 0:
+            if isinstance(ack_min, int | float) and ack_min > 0:
                 return now + timedelta(minutes=float(ack_min) * sla_scale)
     return compute_ack_due_at(now, priority, sla_scale)
 

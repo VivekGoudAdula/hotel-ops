@@ -15,7 +15,6 @@ from app.db import db_manager
 from app.notifications import notify_staff
 from app.platform import list_active_hotels
 from app.staff_service import pick_available_staff, pick_ranked_staff_v2
-from app.tenant import TenantDatabase, current_hotel_id, tenant_db
 from app.task_service import (
     PRIORITY_ACK_MINUTES,
     PRIORITY_COMPLETE_MINUTES,
@@ -26,6 +25,7 @@ from app.task_service import (
     record_audit_event,
     trigger_guest_confirmation,
 )
+from app.tenant import TenantDatabase, current_hotel_id, tenant_db
 from app.translation import translate_task_instruction
 
 logger = logging.getLogger(__name__)

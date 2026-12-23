@@ -235,7 +235,7 @@ async def compute_analytics(db: AsyncDatabase, range_key: str) -> dict[str, Any]
         length=5000
     )
     fallbacks = sum(1 for r in runs if r.get("fallback_used"))
-    latencies = [float(r["latency_ms"]) for r in runs if isinstance(r.get("latency_ms"), (int, float))]
+    latencies = [float(r["latency_ms"]) for r in runs if isinstance(r.get("latency_ms"), int | float)]
 
     trans_reviewed = await db["translations"].count_documents(
         {**created_match, "rating": {"$in": ["up", "down"]}}

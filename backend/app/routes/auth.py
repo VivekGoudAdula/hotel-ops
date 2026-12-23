@@ -5,10 +5,8 @@ from collections import defaultdict
 from datetime import UTC, datetime, timedelta
 from typing import Annotated, Any
 
-from bson import ObjectId
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 
-from app.config import get_settings
 from app.db import db_manager
 from app.dependencies import ACTIVE_STAY_STATUSES, compute_stay_expiry, get_current_user
 from app.email_service import queue_invite_email
@@ -317,7 +315,9 @@ async def forgot_password(payload: ForgotPasswordRequest, request: Request) -> d
     """Email a 1h password reset link; always returns an identical generic response."""
     client_ip = request.client.host if request.client else "unknown"
     email = payload.email.strip().lower()
-    if _is_rate_limited(_ip_attempts, f"fp:{client_ip}") or _is_rate_limited(_code_attempts, f"fp:{email}"):
+    if _check_rate_limit(_ip_attempts, f"fp:{client_ip}") or _check_rate_limit(
+        _code_attempts, f"fp:{email}"
+    ):
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail="Too many requests. Please try again in a minute.",

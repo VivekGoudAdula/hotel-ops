@@ -12,6 +12,8 @@ from pymongo.asynchronous.database import AsyncDatabase
 from app.booking_service import (
     _find_free_rooms_by_type,
     evaluate_room_preferences,
+)
+from app.booking_service import (
     search_availability as run_availability_search,
 )
 from app.config import get_settings

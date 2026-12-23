@@ -128,7 +128,7 @@ async def remove_room_type(room_type_id: str, current_user: ManagerUser) -> dict
 async def add_room_type_photo(
     room_type_id: str,
     current_user: ManagerUser,
-    file: UploadFile = File(...),
+    file: Annotated[UploadFile, File()],
 ) -> dict[str, Any]:
     ensure_not_support_view(current_user)
     raw = await file.read()
@@ -211,7 +211,7 @@ async def remove_room(room_id: str, current_user: ManagerUser) -> dict[str, bool
 
 @router.post("/rooms/import/preview")
 async def preview_rooms_import(
-    current_user: ManagerUser, file: UploadFile = File(...)
+    current_user: ManagerUser, file: Annotated[UploadFile, File()]
 ) -> dict[str, Any]:
     raw = (await file.read()).decode("utf-8-sig", errors="replace")
     return await preview_rooms_csv(get_user_tenant_db(current_user), raw)
@@ -336,7 +336,7 @@ async def adjust_item(
 
 @router.post("/inventory/import/preview")
 async def preview_inventory_import(
-    current_user: ManagerUser, file: UploadFile = File(...)
+    current_user: ManagerUser, file: Annotated[UploadFile, File()]
 ) -> dict[str, Any]:
     raw = (await file.read()).decode("utf-8-sig", errors="replace")
     return await preview_inventory_csv(get_user_tenant_db(current_user), raw)

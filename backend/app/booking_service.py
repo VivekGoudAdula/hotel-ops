@@ -614,7 +614,6 @@ async def create_booking_hold(
         )
 
     price_snapshot = _compute_price_snapshot(nightly_rate, nights, currency, settings)
-    check_in_dt = _date_to_utc_dt(ci)
     free_hours = int(settings["free_cancellation_hours"])
     late_rule = str(settings.get("late_cancellation_rule") or "no_refund")
     late_pct = float(settings.get("late_cancellation_percent") or 100.0)

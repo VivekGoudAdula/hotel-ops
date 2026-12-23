@@ -2,7 +2,6 @@
 
 import csv
 import io
-import secrets
 from datetime import UTC, datetime, timedelta
 from typing import Annotated, Any
 
@@ -11,14 +10,19 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response,
 
 from app.analytics import compute_analytics, get_metric_drilldown
 from app.config import get_settings
-from app.dependencies import ACTIVE_STAY_STATUSES, compute_stay_expiry, ensure_not_support_view, get_user_tenant_db, require_role
+from app.dependencies import (
+    ACTIVE_STAY_STATUSES,
+    compute_stay_expiry,
+    ensure_not_support_view,
+    get_user_tenant_db,
+    require_role,
+)
 from app.email_service import build_accept_invite_url, queue_invite_email
 from app.eval_runner import start_eval_run
 from app.platform import compute_user_invite_status, update_hotel_location_for_manager
 from app.policy import format_approval_chat_message, serialize_approval
 from app.safety import mask_email, mask_phone, redact_pii
 from app.sandbox import HOTEL_NAME, SANDBOX_COLLECTIONS, reset_sandbox_data
-from app.security import create_stay_qr_token, generate_invite_token
 from app.schemas import (
     ApprovalApproveRequest,
     ApprovalRejectRequest,
@@ -34,6 +38,7 @@ from app.schemas import (
     UserOut,
     VoiceSettingsUpdateRequest,
 )
+from app.security import create_stay_qr_token, generate_invite_token
 from app.staff_service import (
     DEFAULT_CAPACITY,
     compute_staff_availability,

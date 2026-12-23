@@ -1,11 +1,11 @@
 """V1 Bolna Voice Gateway: tenant resolution, caller verification, spoken agent pipeline, and link outbox."""
 
-from datetime import UTC, date, datetime, timedelta
 import asyncio
 import hashlib
 import hmac
 import re
 import secrets
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
 import httpx
@@ -16,7 +16,6 @@ from app.agent import run_guest_agent
 from app.concierge_agent import run_public_concierge
 from app.config import get_settings
 from app.email_service import queue_simple_stay_email
-from app.hotel_setup_service import get_hotel_profile
 from app.platform import get_hotel_by_id, resolve_hotel_modules
 from app.public_service import check_rate_limit
 from app.safety import (
@@ -854,11 +853,6 @@ async def handle_voice_turn(
         )
 
     # 9. Route to Verified Stay Agent or Unverified Public Concierge.
-    spoken_instruction = (
-        "[PHONE CHANNEL RULES: Reply in at most 2 short spoken sentences. No markdown, no bullet lists, no URLs. "
-        "Speak dates as 'Friday 18 December'. Never read card or personal details beyond first name and room. "
-        "Never commit or create holds/payments/approvals by voice; when a card is generated, say 'I've put that on your screen.']\n"
-    )
     history = [
         {"role": "user" if t["role"] == "caller" else "assistant", "content": t["text"]}
         for t in (call_doc.get("transcript") or [])[-6:]

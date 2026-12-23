@@ -7,11 +7,17 @@ from bson import ObjectId
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from app.agent import run_guest_agent
-from app.dependencies import ACTIVE_STAY_STATUSES, compute_stay_expiry, get_user_tenant_db, require_role
+from app.db import db_manager
+from app.dependencies import (
+    ACTIVE_STAY_STATUSES,
+    compute_stay_expiry,
+    get_user_tenant_db,
+    require_role,
+)
 from app.safety import redact_pii
 from app.schemas import (
-    GuestChatRequest,
     GuestCallbackCreateRequest,
+    GuestChatRequest,
     GuestEarlyDepartureRequest,
     GuestLanguageUpdate,
     GuestRequestCreate,
