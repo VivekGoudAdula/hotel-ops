@@ -15,7 +15,10 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button, Card } from "../ui";
 
-const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/+$/, "");
+const API_URL = (
+  import.meta.env.VITE_API_URL ||
+  "https://hotel-ops-api-bdg7akbkgvbaa2hp.indiasouthcentral-01.azurewebsites.net"
+).replace(/\/+$/, "");
 
 interface PublicScorecard {
   available: boolean;

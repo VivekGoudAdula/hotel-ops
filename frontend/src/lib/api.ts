@@ -1,4 +1,7 @@
-export const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/+$/, "");
+export const API_URL = (
+  import.meta.env.VITE_API_URL ||
+  "https://hotel-ops-api-bdg7akbkgvbaa2hp.indiasouthcentral-01.azurewebsites.net"
+).replace(/\/+$/, "");
 const TOKEN_STORAGE_KEY = "tamam_access_token";
 
 let unauthorizedHandler: (() => void) | null = null;

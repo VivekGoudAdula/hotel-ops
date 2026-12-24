@@ -13,7 +13,7 @@ class Settings(BaseSettings):
 
     mongodb_uri: str = ""
     db_name: str = "marhaba_ops"
-    frontend_origin: str = "http://localhost:5173"
+    frontend_origin: str = "https://blue-hill-0ba73b200.3.azurestaticapps.net,http://localhost:5173"
     groq_api_key: str = ""
     model_orchestrator: str = "openai/gpt-oss-120b"
     model_fast: str = "openai/gpt-oss-20b"
@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     smtp_user: str = ""
     smtp_password: str = ""
     mail_from: str = "no-reply@tamam.hotel"
-    app_base_url: str = "http://localhost:5173"
+    app_base_url: str = "https://blue-hill-0ba73b200.3.azurestaticapps.net"
     cashfree_app_id: str = ""
     cashfree_secret_key: str = ""
     cashfree_env: str = "sandbox"
